@@ -6,8 +6,19 @@
     <meta name="referrer" content="no-referrer" />
     <title>Gloobz</title>
     <link rel="icon" type="image/webp" href="/s/DrxA5NvO.webp" />
+    <script>
+      // Bale's Mini App SDK, inside Bale only, before any other script as Bale
+      // asks: its Mini App URL says ?client=bale, which the tab keeps for later
+      // pages (identity.ts reads it). Elsewhere nothing is loaded.
+      try {
+        if (new URLSearchParams(location.search).get('client') === 'bale') sessionStorage.setItem('gloobz.client', 'bale');
+        if (sessionStorage.getItem('gloobz.client') === 'bale') document.write('<script src="https://tapi.bale.ai/miniapp.js"><\/script>');
+      } catch (error) {
+        // Storage blocked: not Bale's webview, which allows it.
+      }
+    </script>
     <script src="/telegram-web-app.js"></script>
-    <script type="module" crossorigin src="/s/DWFSS4Fw.js"></script>
+    <script type="module" crossorigin src="/s/BwuXR_AN.js"></script>
     <link rel="modulepreload" crossorigin href="/s/l12BN6de.js">
     <link rel="stylesheet" crossorigin href="/s/Dy-dDcwG.css">
     <link rel="stylesheet" crossorigin href="/s/Csj-f4hv.css">
